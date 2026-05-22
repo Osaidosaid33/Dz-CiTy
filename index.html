@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dz CiTy</title>
+
+<meta name="theme-color" content="#00aeff">
+
+<meta property="og:title" content="Dz CiTy">
+<meta property="og:description" content="الموقع الرسمي لسيرفر Dz CiTy">
+<meta property="og:image" content="https://media.discordapp.net/attachments/1340626552949313639/1499084998878433371/logo_dz.png?ex=6a0de133&is=6a0c8fb3&hm=77235130cb245143f5d98ccee4d989d28935dd730eec187678b4c77cb7af201b&=&format=webp&quality=lossless&width=921&height=921">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/png"
+href="https://cdn.discordapp.com/attachments/1340626552949313639/1499084998878433371/logo_dz.png?ex=6a0de133&is=6a0c8fb3&hm=77235130cb245143f5d98ccee4d989d28935dd730eec187678b4c77cb7af201b&">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Cairo',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+url('https://cdn.discordapp.com/attachments/1340626552949313639/1503456241249423532/5347copy2_4-ezgif.com-video-to-gif-converter_1.gif?ex=6a0df63c&is=6a0ca4bc&hm=51d2c3a47d9954c0513ca0517fea1ab659933219cff02e1b0801e48ec5d455a3&')
+no-repeat center center fixed;
+
+background-size:cover;
+
+color:white;
+overflow-x:hidden;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+z-index:1;
+}
+
+#particles-js{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:2;
+opacity:.5;
+}
+
+.container{
+position:relative;
+z-index:10;
+width:95%;
+margin:auto;
+padding-bottom:50px;
+}
+
+#landing{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.logo{
+width:260px;
+margin-bottom:20px;
+filter:drop-shadow(0 0 25px #00aeff);
+}
+
+.main-title{
+font-size:6rem;
+font-weight:900;
+text-shadow:0 0 40px #00aeff;
+margin-bottom:25px;
+}
+
+.btn-enter{
+padding:15px 100px;
+font-size:35px;
+font-weight:900;
+background:linear-gradient(135deg,#00aeff,#ffffff);
+border:none;
+border-radius:15px;
+cursor:pointer;
+box-shadow:0 0 35px #00aeff;
+color:#000;
+transition:.4s;
+}
+
+.btn-enter:hover{
+transform:scale(1.08);
+}
+
+nav{
+display:none;
+justify-content:center;
+align-items:center;
+gap:12px;
+padding:15px;
+background:rgba(7,17,31,.95);
+position:sticky;
+top:0;
+z-index:100;
+border-bottom:3px solid #00aeff;
+flex-wrap:wrap;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+nav a:hover{
+background:rgba(0,174,255,.15);
+color:#00aeff;
+}
+
+.nav-discord-btn{
+background:#5865F2!important;
+color:white!important;
+font-weight:900;
+}
+
+.section{
+display:none;
+padding-top:30px;
+animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h2{
+border-right:7px solid #00aeff;
+padding-right:15px;
+margin:40px 0 20px;
+font-size:2.5rem;
+text-shadow:0 0 15px #00aeff;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+justify-items:center;
+padding:20px;
+}
+
+.discord-card{
+background:#07111f;
+width:300px;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(0,174,255,.3);
+transition:.4s;
+border:1px solid rgba(255,255,255,.05);
+}
+
+.discord-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 40px rgba(0,174,255,.5);
+}
+
+.discord-banner{
+height:100px;
+background:url('https://cdn.discordapp.com/attachments/1340626552949313639/1503456241249423532/5347copy2_4-ezgif.com-video-to-gif-converter_1.gif?ex=6a0df63c&is=6a0ca4bc&hm=51d2c3a47d9954c0513ca0517fea1ab659933219cff02e1b0801e48ec5d455a3&');
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.streaming-tag{
+position:absolute;
+top:10px;
+right:10px;
+background:#00aeff;
+padding:4px 10px;
+border-radius:6px;
+font-size:11px;
+font-weight:bold;
+}
+
+.discord-avatar-wrapper{
+position:relative;
+margin-top:-45px;
+margin-right:20px;
+width:80px;
+height:80px;
+}
+
+.discord-avatar{
+width:100%;
+height:100%;
+border-radius:50%;
+border:5px solid #07111f;
+object-fit:cover;
+}
+
+.status-dot-stream{
+position:absolute;
+bottom:4px;
+left:4px;
+width:18px;
+height:18px;
+background:#00aeff;
+border-radius:50%;
+border:3px solid #07111f;
+}
+
+.discord-body{
+padding:18px;
+text-align:right;
+}
+
+.discord-name{
+font-size:1.2rem;
+font-weight:bold;
+margin-bottom:5px;
+}
+
+.discord-username{
+color:#b5bac1;
+margin-bottom:10px;
+font-size:.9rem;
+}
+
+.activity-title{
+font-size:.75rem;
+font-weight:bold;
+margin-bottom:8px;
+color:#00aeff;
+}
+
+.rules-wrapper{
+max-width:900px;
+margin:auto;
+background:rgba(7,17,31,.92);
+border-radius:20px;
+padding:35px;
+border-top:5px solid #00aeff;
+}
+
+.rule-item{
+display:flex;
+gap:18px;
+margin-bottom:18px;
+align-items:flex-start;
+}
+
+.rule-num{
+background:#00aeff;
+color:#000;
+min-width:32px;
+height:32px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+<div id="landing">
+
+<img class="logo"
+src="https://cdn.discordapp.com/attachments/1340626552949313639/1503456241626775572/ezgif.com-video-to-gif-converter.gif?ex=6a0df63c&is=6a0ca4bc&hm=333dfea6be0b90b5b9be18e72c5f19d1947ca454d734ed68959076e629ab864a&">
+
+<h1 class="main-title">Dz CiTy</h1>
+
+<button class="btn-enter" onclick="openSite()">
+START
+</button>
+
+</div>
+
+<nav id="navbar">
+
+<a onclick="showPage('home')">
+الطاقم الرسمي
+</a>
+
+<a onclick="showPage('devs')">
+المبرمجين
+</a>
+
+<a onclick="showPage('rules')">
+القوانين
+</a>
+
+<a href="https://discord.gg/d-z"
+target="_blank"
+class="nav-discord-btn">
+دخول السيرفر
+</a>
+
+</nav>
+
+<div id="home" class="section">
+
+<h2> الطاقم الرسمي</h2>
+
+<div class="grid">
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/954955418008961084/f5b9864fe6770b0a027f085dab9390b5.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">عبس</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://images-ext-1.discordapp.net/external/GGUchOoz1HlyDMiNs4N9pPfLt5ntcKXdtIGgIctMvBo/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/1296851268932862045/8bfaaac313593f4959edbee1b4a1d814.png?format=webp&quality=lossless&width=352&height=352">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">ابو خلود</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/1450263619836313726/91f975c9f5cd0219295f23abc511cab0.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">ابو قحط</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/guilds/1326795836302037002/users/1342850346783080482/avatars/1a9ae5621ebb2eb78aad6e46da765f7c.png?size=4096">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">شيبه</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/1348725969434841171/afe451306491a5631fa7533e188138a7.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">عجرم</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/1020814252564553749/cf70167f3567d2cde33d7c2274fa1d32.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">ابو عقاب</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">LIVE</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/1492598393892110407/855d9c4374e6819a73a88bb203f64dff.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">يوسف</div>
+<div class="discord-username">Dz CiTy</div>
+<div class="activity-title">متواجد داخل السيرفر</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div id="devs" class="section">
+
+<h2> المبرمجين</h2>
+
+<div class="grid">
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">DEV</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://cdn.discordapp.com/avatars/1348725969434841171/afe451306491a5631fa7533e188138a7.png?size=1024">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">عجرم</div>
+<div class="discord-username">Developer</div>
+<div class="activity-title">مبرمج السيرفر</div>
+</div>
+</div>
+
+<div class="discord-card">
+<div class="discord-banner">
+<span class="streaming-tag">DEV</span>
+</div>
+
+<div class="discord-avatar-wrapper">
+<img class="discord-avatar"
+src="https://images-ext-1.discordapp.net/external/2P_vqjJqXTZvmnkHw0CI0Z847rDsP3ZsiJyowuFKqNI/%3Fsize%3D4096/https/cdn.discordapp.com/guilds/1326795836302037002/users/1342850346783080482/avatars/1a9ae5621ebb2eb78aad6e46da765f7c.png?format=webp&quality=lossless&width=352&height=352">
+<div class="status-dot-stream"></div>
+</div>
+
+<div class="discord-body">
+<div class="discord-name">شيبه</div>
+<div class="discord-username">Developer</div>
+<div class="activity-title">مبرمج السيرفر</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div id="rules" class="section">
+
+<h2> القوانين</h2>
+
+<div class="rules-wrapper">
+
+<div class="rule-item">
+<div class="rule-num">1</div>
+<div>الاحترام واجب داخل السيرفر.</div>
+</div>
+
+<div class="rule-item">
+<div class="rule-num">2</div>
+<div>ممنوع التخريب أو السب.</div>
+</div>
+
+<div class="rule-item">
+<div class="rule-num">3</div>
+<div>ممنوع القتل العشوائي.</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+
+particlesJS("particles-js",{
+
+particles:{
+
+number:{
+value:60
+},
+
+color:{
+value:"#00aeff"
+},
+
+opacity:{
+value:0.4
+},
+
+size:{
+value:3
+},
+
+move:{
+enable:true,
+speed:1.5
+}
+
+}
+
+});
+
+function openSite(){
+
+document.getElementById('landing').style.display='none';
+
+document.getElementById('navbar').style.display='flex';
+
+showPage('home');
+
+}
+
+function showPage(pageId){
+
+const sections =
+document.querySelectorAll('.section');
+
+sections.forEach(section => {
+
+section.style.display='none';
+
+});
+
+document.getElementById(pageId).style.display='block';
+
+window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
